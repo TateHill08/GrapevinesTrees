@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Grapevine TX Tree Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--s:#6B7F5E;--sl:#94A785;--sd:#3D5130;--c:#F4F0E6;--cd:#E2DACE;--b:#4A3728;--t:#B8722D;--w:#FEFCF8;--tx:#352F28;--tl:#665C50}
+body{font-family:'DM Sans',sans-serif;background:var(--c);color:var(--tx);line-height:1.6}
+.H{background:linear-gradient(135deg,var(--sd),var(--s) 40%,var(--sl));padding:80px 24px 60px;text-align:center;position:relative;overflow:hidden}
+.H::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23fff' fill-opacity='.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.H h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.4rem);color:#fff;position:relative;margin-bottom:12px}
+.H p{font-size:clamp(.95rem,2.5vw,1.1rem);color:rgba(255,255,255,.85);font-weight:300;max-width:640px;margin:0 auto 20px;position:relative}
+.H .bg{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:100px;padding:8px 24px;color:#fff;font-size:.85rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;position:relative}
+.H .ct{display:block;margin-top:14px;color:rgba(255,255,255,.6);font-size:.9rem;position:relative}
+nav{background:var(--w);border-bottom:1px solid var(--cd);padding:0 16px;position:sticky;top:0;z-index:100;display:flex;justify-content:center;box-shadow:0 2px 12px rgba(0,0,0,.06);flex-wrap:wrap}
+nav a{padding:14px 20px;text-decoration:none;color:var(--tl);font-weight:600;font-size:.88rem;border-bottom:3px solid transparent;transition:.2s;white-space:nowrap}
+nav a:hover,nav a.a{color:var(--sd);border-bottom-color:var(--s)}
+.fb{max-width:1200px;margin:0 auto;padding:24px 24px 0;display:flex;gap:12px;flex-wrap:wrap}
+.fb input{flex:1;min-width:200px;padding:12px 18px;border:2px solid var(--cd);border-radius:8px;font-size:1rem;font-family:inherit;background:var(--w)}
+.fb input:focus{outline:none;border-color:var(--s)}
+.fb select{padding:12px 16px;border:2px solid var(--cd);border-radius:8px;font-family:inherit;background:var(--w);cursor:pointer}
+.S{max-width:1200px;margin:0 auto;padding:56px 24px 36px}
+.Sh{text-align:center;margin-bottom:44px}
+.Sh h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.5rem);color:var(--b);margin-bottom:6px}
+.Sh p{font-size:.88rem;color:var(--tl)}
+.Sd{width:60px;height:3px;background:var(--t);margin:14px auto 0;border-radius:2px}
+.G{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:20px}
+.C{background:var(--w);border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.05);transition:transform .3s,box-shadow .3s;border:1px solid rgba(0,0,0,.04)}
+.C:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.1)}
+.ci{width:100%;height:210px;object-fit:cover;display:block;background:var(--cd)}
+.cb{padding:14px 16px 16px}
+.cn{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--b);margin-bottom:2px}
+.cs{font-style:italic;font-size:.82rem;color:var(--tl);margin-bottom:8px}
+.cd{font-size:.86rem;line-height:1.5;margin-bottom:10px}
+.ct2{display:flex;flex-wrap:wrap;gap:5px}
+.tg{display:inline-block;padding:2px 9px;border-radius:100px;font-size:.72rem;font-weight:600}
+.tn{background:#E0F2F1;color:#00695C}
+.te{background:#E8EAF6;color:#283593}
+.td{background:#FBE9E7;color:#BF360C}
+.tl{background:#FFF3E0;color:#E65100}
+.ta{background:#FCE4EC;color:#880E4F}
+.ph{width:100%;height:210px;background:linear-gradient(135deg,#c8c2b4,#94a785);display:flex;align-items:center;justify-content:center;color:#4a4538;font-weight:500;font-size:.85rem;text-align:center;padding:12px}
+.ld{width:100%;height:210px;background:var(--cd);display:flex;align-items:center;justify-content:center}
+.ld::after{content:'Loading photo...';color:var(--tl);font-size:.8rem;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+.ft{background:var(--b);color:rgba(255,255,255,.7);text-align:center;padding:36px 24px;font-size:.88rem}
+.ft strong{color:#fff}
+@media(max-width:600px){nav a{padding:10px 12px;font-size:.8rem}.G{grid-template-columns:1fr}.H{padding:50px 18px 36px}}
+[id]{scroll-margin-top:68px}
+</style>
+</head>
+<body>
+<div class="H">
+<h1>Grapevine, Texas Tree Guide</h1>
+<p>Every shade tree, ornamental, evergreen, and fruit tree that thrives in our North Texas climate - native and non-native varieties.</p>
+<span class="bg">USDA Zone 8a - Blackland Prairie</span>
+<span class="ct">125 trees cataloged</span>
+</div>
+<nav>
+<a href="#shade" class="a">Shade Trees</a>
+<a href="#ornamental">Ornamental Trees</a>
+<a href="#evergreen">Evergreen Trees</a>
+<a href="#fruit">Fruit and Nut Trees</a>
+<a href="#nonnative">Non-Native Additions</a>
+</nav>
+<div class="fb">
+<input type="text" id="si" placeholder="Search trees by name..." oninput="F()">
+<select id="tf" onchange="F()">
+<option value="">All Types</option>
+<option value="native">Native</option>
+<option value="evergreen">Evergreen</option>
+<option value="drought">Drought Tolerant</option>
+<option value="fast">Fast Growing</option>
+<option value="fall">Fall Color</option>
+</select>
+</div>
+<div id="app"></div>
+<div class="ft">
+<strong>Grapevine, Texas Tree Guide</strong> - USDA Zone 8a<br>
+<span style="opacity:.55;font-size:.82rem;display:block;margin-top:8px">Photos from iNaturalist.</span>
+</div>
+<script>
+var P=[
+// LARGE SHADE TREES (24)
+{s:"st",n:"Live Oak",sc:"Quercus virginiana",q:"Quercus virginiana",d:"The iconic Texas shade tree. Massive spreading canopy. Semi-evergreen. 40-60 feet.",t:"native evergreen drought"},
+{s:"st",n:"Shumard Red Oak",sc:"Quercus shumardii",q:"Quercus shumardii",d:"Best red oak for North Texas. Brilliant red fall color. Fast growing. 50-70 feet.",t:"native fast fall"},
+{s:"st",n:"Bur Oak",sc:"Quercus macrocarpa",q:"Quercus macrocarpa",d:"Massive native oak with huge acorns and corky bark. Drought tough. 60-80 feet.",t:"native drought"},
+{s:"st",n:"Chinkapin Oak",sc:"Quercus muehlenbergii",q:"Quercus muehlenbergii",d:"Elegant oak that loves alkaline clay soil. Yellow fall color. 40-60 feet.",t:"native drought fall"},
+{s:"st",n:"Post Oak",sc:"Quercus stellata",q:"Quercus stellata",d:"Tough cross-shaped leaves. Iconic Texas Hill Country tree. Slow growing. 35-50 feet.",t:"native drought"},
+{s:"st",n:"Texas Red Oak",sc:"Quercus buckleyi",q:"Quercus buckleyi",d:"Smaller native red oak with reliable red fall color. 30-50 feet. Great for yards.",t:"native fall"},
+{s:"st",n:"Water Oak",sc:"Quercus nigra",q:"Quercus nigra",d:"Fast-growing semi-evergreen oak. Provides shade quickly. 50-60 feet.",t:"fast"},
+{s:"st",n:"Pecan",sc:"Carya illinoinensis",q:"Carya illinoinensis",d:"State tree of Texas. Delicious nuts and massive canopy. 60-80 feet. Needs space.",t:"native"},
+{s:"st",n:"Cedar Elm",sc:"Ulmus crassifolia",q:"Ulmus crassifolia",d:"Most common native elm. Extremely tough in heat and drought. Yellow fall color. 50-70 feet.",t:"native drought fall"},
+{s:"st",n:"American Elm",sc:"Ulmus americana",q:"Ulmus americana",d:"Classic vase-shaped canopy. Disease-resistant cultivars available. 60-80 feet.",t:"native fast"},
+{s:"st",n:"Lacebark Elm",sc:"Ulmus parvifolia",q:"Ulmus parvifolia",d:"Beautiful mottled bark in orange, gray, green. One of the best shade trees for DFW. 40-50 feet.",t:"drought fast"},
+{s:"st",n:"Chinese Pistache",sc:"Pistacia chinensis",q:"Pistacia chinensis",d:"Best fall color tree in North Texas. Orange, red, crimson. Drought resistant. 30-40 feet.",t:"drought fall"},
+{s:"st",n:"Bald Cypress",sc:"Taxodium distichum",q:"Taxodium distichum",d:"Feathery deciduous conifer. Russet fall color. Tolerates wet or dry soil. 50-70 feet.",t:"native fast fall"},
+{s:"st",n:"American Sycamore",sc:"Platanus occidentalis",q:"Platanus occidentalis",d:"Massive spreading canopy with white peeling bark. Fast growing. 70-100 feet.",t:"native fast"},
+{s:"st",n:"Shantung Maple",sc:"Acer truncatum",q:"Acer truncatum",d:"Best maple for DFW heat. Orange-red fall color. Compact 25-30 feet.",t:"fall"},
+{s:"st",n:"Bigtooth Maple",sc:"Acer grandidentatum",q:"Acer grandidentatum",d:"Native Texas maple with red-orange fall color. Smaller than sugar maple. 30-40 feet.",t:"native fall"},
+{s:"st",n:"Caddo Maple",sc:"Acer saccharum Caddo",q:"Acer saccharum",d:"Heat-adapted sugar maple from Oklahoma. Gorgeous orange-red fall color. 40-50 feet.",t:"fall"},
+{s:"st",n:"Sweetgum",sc:"Liquidambar styraciflua",q:"Liquidambar styraciflua",d:"Star-shaped leaves turn red, purple, orange in fall. Spiky seed balls. 50-70 feet.",t:"native fast fall"},
+{s:"st",n:"River Birch",sc:"Betula nigra",q:"Betula nigra",d:"Beautiful peeling salmon-pink bark. Multi-trunk form. Likes moisture. 40-60 feet.",t:"native fast"},
+{s:"st",n:"Green Ash",sc:"Fraxinus pennsylvanica",q:"Fraxinus pennsylvanica",d:"Fast growing shade tree. Yellow fall color. Threatened by emerald ash borer. 50-60 feet.",t:"native fast fall"},
+{s:"st",n:"Black Walnut",sc:"Juglans nigra",q:"Juglans nigra",d:"Valuable timber and nut tree. Releases juglone toxin. 50-75 feet.",t:"native"},
+{s:"st",n:"Hackberry",sc:"Celtis occidentalis",q:"Celtis occidentalis",d:"Extremely tough native. Warty bark. Berries feed birds. Grows almost anywhere. 40-60 feet.",t:"native drought"},
+{s:"st",n:"Sugarberry",sc:"Celtis laevigata",q:"Celtis laevigata",d:"Smoother-barked hackberry cousin. Fast growing shade tree. Bird favorite. 50-70 feet.",t:"native fast"},
+{s:"st",n:"Tulip Tree",sc:"Liriodendron tulipifera",q:"Liriodendron tulipifera",d:"Unique tulip-shaped flowers in spring. Tall straight trunk. Yellow fall color. 60-80 feet.",t:"fast fall"},
+// ORNAMENTAL TREES (25)
+{s:"ot",n:"Eastern Redbud",sc:"Cercis canadensis",q:"Cercis canadensis",d:"Clouds of magenta-pink flowers before leaves in spring. Heart-shaped leaves. 20-30 feet.",t:"native"},
+{s:"ot",n:"Texas Redbud",sc:"Cercis canadensis var. texensis",q:"Cercis canadensis texensis",d:"Glossier, thicker leaves than Eastern redbud. More drought tolerant. 15-25 feet.",t:"native drought"},
+{s:"ot",n:"Oklahoma Redbud",sc:"Cercis canadensis Oklahoma",q:"Cercis canadensis",d:"Deeper wine-colored flowers and glossy leaves. The showiest redbud. 20-25 feet.",t:""},
+{s:"ot",n:"Mexican Plum",sc:"Prunus mexicana",q:"Prunus mexicana",d:"Fragrant white spring flowers. Edible plums. Beautiful bark. 15-25 feet.",t:"native"},
+{s:"ot",n:"Desert Willow",sc:"Chilopsis linearis",q:"Chilopsis linearis",d:"Orchid-like flowers in pink, purple, or white all summer. Drought champion. 15-25 feet.",t:"native drought"},
+{s:"ot",n:"Crape Myrtle (tree form)",sc:"Lagerstroemia indica",q:"Lagerstroemia indica",d:"3-4 months of blooms. Beautiful peeling bark. Many sizes and colors. 15-30 feet.",t:"drought"},
+{s:"ot",n:"Texas Mountain Laurel",sc:"Sophora secundiflora",q:"Dermatophyllum secundiflorum",d:"Purple grape-scented flower clusters in spring. Evergreen. Slow growing. 15-25 feet.",t:"native evergreen drought"},
+{s:"ot",n:"Eves Necklace",sc:"Styphnolobium affine",q:"Styphnolobium affine",d:"Fragrant pink spring flowers. Black seed pods like beads. Native understory. 15-25 feet.",t:"native"},
+{s:"ot",n:"Mexican Buckeye",sc:"Ungnadia speciosa",q:"Ungnadia speciosa",d:"Fragrant pink-purple flowers in early spring. Striking seed pods. 15-25 feet.",t:"native drought"},
+{s:"ot",n:"Chaste Tree (Vitex)",sc:"Vitex agnus-castus",q:"Vitex agnus-castus",d:"Blue-violet flower spikes all summer. Multi-trunk form. 15-20 feet.",t:"drought"},
+{s:"ot",n:"Smoke Tree",sc:"Cotinus coggygria",q:"Cotinus coggygria",d:"Billowing pink smoke-like plumes in summer. Purple or green foliage. 15-20 feet.",t:"drought"},
+{s:"ot",n:"Japanese Maple",sc:"Acer palmatum",q:"Acer palmatum",d:"Delicate lacy leaves in red, green, or purple. Needs afternoon shade in DFW. 10-25 feet.",t:"fall"},
+{s:"ot",n:"Purple Leaf Plum",sc:"Prunus cerasifera",q:"Prunus cerasifera",d:"Deep purple foliage all season. Pink flowers in early spring. 15-25 feet.",t:""},
+{s:"ot",n:"Flameleaf Sumac",sc:"Rhus lanceolata",q:"Rhus copallinum",d:"Most brilliant red fall color of any North Texas native. 15-20 feet.",t:"native drought fall"},
+{s:"ot",n:"Possumhaw Holly",sc:"Ilex decidua",q:"Ilex decidua",d:"Stunning red berries on bare winter branches. Best berry show in Texas. 15-25 feet.",t:"native"},
+{s:"ot",n:"Yaupon Holly (tree form)",sc:"Ilex vomitoria",q:"Ilex vomitoria",d:"Multi-trunk native evergreen. Red berries all winter. 15-25 feet.",t:"native evergreen drought"},
+{s:"ot",n:"Roughleaf Dogwood",sc:"Cornus drummondii",q:"Cornus drummondii",d:"White spring flowers and white berries. Native. Great understory tree. 15-25 feet.",t:"native"},
+{s:"ot",n:"Flowering Dogwood",sc:"Cornus florida",q:"Cornus florida",d:"White or pink bracts in spring. Red fall color. Needs afternoon shade. 20-30 feet.",t:"native fall"},
+{s:"ot",n:"Goldenrain Tree",sc:"Koelreuteria paniculata",q:"Koelreuteria paniculata",d:"Yellow flower clusters in summer. Papery lantern-like seed pods. 30-40 feet.",t:"drought"},
+{s:"ot",n:"Lacey Oak",sc:"Quercus laceyi",q:"Quercus laceyi",d:"Blue-green foliage with peach-pink new growth. Smoky fall color. Native. 25-35 feet.",t:"native drought fall"},
+{s:"ot",n:"Mexican White Oak",sc:"Quercus polymorpha",q:"Quercus polymorpha",d:"Semi-evergreen with large glossy leaves. Fast growing. Increasingly popular. 40-50 feet.",t:"evergreen fast"},
+{s:"ot",n:"Rusty Blackhaw Viburnum",sc:"Viburnum rufidulum",q:"Viburnum rufidulum",d:"White spring flower clusters. Glossy red fall foliage. Blue-black berries. 15-20 feet.",t:"native fall"},
+{s:"ot",n:"Vitex (Shoal Creek)",sc:"Vitex agnus-castus Shoal Creek",q:"Vitex agnus-castus",d:"Deep blue flower spikes June through September. Butterfly magnet. Multi-trunk. 15-20 feet.",t:"drought"},
+{s:"ot",n:"Crataegus (Hawthorn)",sc:"Crataegus viridis Winter King",q:"Crataegus viridis",d:"White spring flowers, red winter berries, silver bark. Thorny but gorgeous. 20-30 feet.",t:"native"},
+{s:"ot",n:"Texas Pistache",sc:"Pistacia texana",q:"Pistacia texana",d:"Rare native relative of Chinese pistache. Semi-evergreen. Great for small spaces. 20-30 feet.",t:"native evergreen drought"},
+// EVERGREEN TREES (18)
+{s:"ev",n:"Southern Magnolia",sc:"Magnolia grandiflora",q:"Magnolia grandiflora",d:"Huge fragrant white flowers. Glossy dark leaves. Iconic Southern tree. 40-60 feet.",t:"native evergreen"},
+{s:"ev",n:"Eastern Red Cedar",sc:"Juniperus virginiana",q:"Juniperus virginiana",d:"Tough native conifer. Blue berries feed birds. Cedar fever culprit. 30-50 feet.",t:"native evergreen drought"},
+{s:"ev",n:"Eldarica Pine",sc:"Pinus eldarica",q:"Pinus brutia eldarica",d:"Fastest growing pine for DFW. Tolerates alkaline clay. 30-50 feet.",t:"evergreen drought fast"},
+{s:"ev",n:"Loblolly Pine",sc:"Pinus taeda",q:"Pinus taeda",d:"Tall native pine common in East Texas. Needs acidic soil amendment. 50-80 feet.",t:"native evergreen fast"},
+{s:"ev",n:"Arizona Cypress",sc:"Hesperocyparis arizonica",q:"Cupressus arizonica",d:"Beautiful blue-gray foliage. Conical form. Very drought tolerant. 40-50 feet.",t:"evergreen drought fast"},
+{s:"ev",n:"Carolina Sapphire Cypress",sc:"Cupressus arizonica Sapphire",q:"Cupressus arizonica",d:"Steel-blue foliage. Fast growing screen. 30-40 feet.",t:"evergreen fast"},
+{s:"ev",n:"Deodar Cedar",sc:"Cedrus deodara",q:"Cedrus deodara",d:"Graceful weeping conifer. Blue-green needles. Elegant specimen. 40-60 feet.",t:"evergreen"},
+{s:"ev",n:"Japanese Black Pine",sc:"Pinus thunbergii",q:"Pinus thunbergii",d:"Salt and wind tolerant. Irregular artistic form. 20-40 feet.",t:"evergreen drought"},
+{s:"ev",n:"American Holly",sc:"Ilex opaca",q:"Ilex opaca",d:"Classic spiny evergreen leaves with red winter berries. 30-50 feet.",t:"native evergreen"},
+{s:"ev",n:"Cherry Laurel",sc:"Prunus caroliniana",q:"Prunus caroliniana",d:"Dense glossy evergreen screen. White flowers. Fast growing. 20-35 feet.",t:"native evergreen fast"},
+{s:"ev",n:"Wax Myrtle (tree form)",sc:"Morella cerifera",q:"Morella cerifera",d:"Multi-trunk native evergreen with aromatic leaves. Berries feed birds. 15-25 feet.",t:"native evergreen drought"},
+{s:"ev",n:"Italian Cypress",sc:"Cupressus sempervirens",q:"Cupressus sempervirens",d:"Tall narrow columnar form. Mediterranean accent. 40-60 feet tall but only 3-5 feet wide.",t:"evergreen drought"},
+{s:"ev",n:"Leyland Cypress",sc:"Cupressocyparis leylandii",q:"Cupressocyparis leylandii",d:"Very fast privacy screen. Dense soft foliage. Short-lived but quick. 40-60 feet.",t:"evergreen fast"},
+{s:"ev",n:"Nellie R Stevens Holly",sc:"Ilex Nellie R Stevens",q:"Ilex cornuta",d:"Dense pyramidal holly. Heavy red berry producer. Great screen. 15-25 feet.",t:"evergreen"},
+{s:"ev",n:"Japanese Cryptomeria",sc:"Cryptomeria japonica",q:"Cryptomeria japonica",d:"Soft feathery evergreen. Bronze winter color. Elegant conical form. 30-50 feet.",t:"evergreen"},
+{s:"ev",n:"Live Oak (evergreen)",sc:"Quercus fusiformis",q:"Quercus fusiformis",d:"Texas native live oak. Holds leaves through winter. Massive spreading canopy. 40-50 feet.",t:"native evergreen drought"},
+{s:"ev",n:"Chinese Evergreen Elm",sc:"Ulmus parvifolia Sempervirens",q:"Ulmus parvifolia",d:"Semi-evergreen form of lacebark elm. Holds leaves in mild winters. 35-50 feet.",t:"evergreen drought fast"},
+{s:"ev",n:"Slash Pine",sc:"Pinus elliottii",q:"Pinus elliottii",d:"Fast growing pine with long needles. More tolerant of alkaline soil than loblolly. 60-80 feet.",t:"evergreen fast"},
+// FRUIT AND NUT TREES (16)
+{s:"ft",n:"Peach",sc:"Prunus persica",q:"Prunus persica",d:"Best varieties for DFW: Ranger, Loring, Redskin. Need 600-800 chill hours. 15-25 feet.",t:""},
+{s:"ft",n:"Plum",sc:"Prunus domestica",q:"Prunus domestica",d:"Methley and Bruce plums thrive here. Self-pollinating. Purple fruit in June. 15-20 feet.",t:""},
+{s:"ft",n:"Fig",sc:"Ficus carica",q:"Ficus carica",d:"Celeste, Brown Turkey, and Texas Everbearing produce heavy crops. 10-15 feet.",t:"drought"},
+{s:"ft",n:"Pear",sc:"Pyrus communis",q:"Pyrus communis",d:"Orient and Kieffer pears resist fire blight. Beautiful spring bloom. 20-30 feet.",t:""},
+{s:"ft",n:"Apple",sc:"Malus domestica",q:"Malus domestica",d:"Anna and Dorsett Golden are low-chill varieties for DFW. Need two for pollination. 15-25 feet.",t:""},
+{s:"ft",n:"Nectarine",sc:"Prunus persica var. nucipersica",q:"Prunus persica nucipersica",d:"Sunraycer and Sunglo varieties work well. Fuzzless peach relative. 15-20 feet.",t:""},
+{s:"ft",n:"Pomegranate",sc:"Punica granatum",q:"Punica granatum",d:"Wonderful and Russian varieties produce well. Orange flowers. Drought tolerant. 10-15 feet.",t:"drought"},
+{s:"ft",n:"Jujube",sc:"Ziziphus jujuba",q:"Ziziphus jujuba",d:"Chinese date. Li and Lang varieties. Incredibly drought tolerant. Sweet crunchy fruit. 15-30 feet.",t:"drought"},
+{s:"ft",n:"Texas Persimmon",sc:"Diospyros texana",q:"Diospyros texana",d:"Native with smooth white bark. Small sweet black fruit. Drought proof. 15-25 feet.",t:"native drought"},
+{s:"ft",n:"Mulberry",sc:"Morus rubra",q:"Morus rubra",d:"Fast growing native. Abundant sweet dark berries in spring. Birds love it. 30-50 feet.",t:"native fast"},
+{s:"ft",n:"Loquat",sc:"Eriobotrya japonica",q:"Eriobotrya japonica",d:"Tropical-looking evergreen. Fragrant fall flowers. Sweet spring fruit. 15-25 feet.",t:"evergreen"},
+{s:"ft",n:"Pecan (nut)",sc:"Carya illinoinensis",q:"Carya illinoinensis",d:"Texas state tree. Pawnee and Desirable produce well. Need zinc. 60-80 feet.",t:"native"},
+{s:"ft",n:"Satsuma Mandarin",sc:"Citrus reticulata",q:"Citrus reticulata",d:"Cold-hardiest citrus. Can survive DFW winters with protection. Sweet easy-peel fruit. 8-12 feet.",t:"evergreen"},
+{s:"ft",n:"Blackberry (tree form)",sc:"Rubus spp.",q:"Rubus fruticosus",d:"Brazos and Rosborough thornless varieties trained as standards. Heavy spring crops.",t:""},
+{s:"ft",n:"Olive (fruitless)",sc:"Olea europaea Swan Hill",q:"Olea europaea",d:"Silver-green foliage. Gnarled trunk character. Fruitless varieties avoid mess. 25-35 feet.",t:"evergreen drought"},
+{s:"ft",n:"Mayhaw",sc:"Crataegus opaca",q:"Crataegus opaca",d:"Native hawthorn with tart red fruit perfect for jelly. White spring flowers. 20-30 feet.",t:"native"},
+// NON-NATIVE TREES THAT CAN THRIVE (42)
+{s:"nn",n:"Japanese Zelkova",sc:"Zelkova serrata",q:"Zelkova serrata",d:"Elm-shaped but disease-resistant. Orange-red fall color. Replacing American elms everywhere. 50-60 feet.",t:"fast fall"},
+{s:"nn",n:"Dawn Redwood",sc:"Metasequoia glyptostroboides",q:"Metasequoia glyptostroboides",d:"Living fossil. Deciduous conifer with feathery foliage. Fast growing. Orange fall color. 70-100 feet.",t:"fast fall"},
+{s:"nn",n:"Ginkgo",sc:"Ginkgo biloba",q:"Ginkgo biloba",d:"Ancient species unchanged for 200 million years. Golden fall color. Male trees only (no stinky fruit). 40-60 feet.",t:"fall"},
+{s:"nn",n:"London Planetree",sc:"Platanus acerifolia",q:"Platanus acerifolia",d:"Hybrid sycamore with gorgeous mottled bark. More disease resistant. 60-80 feet.",t:"fast"},
+{s:"nn",n:"Bur Oak Hybrid (Heritage)",sc:"Quercus macrocarpa x robur",q:"Quercus macrocarpa",d:"Faster growing than straight bur oak. Heat and drought adapted. 50-60 feet.",t:"drought fast"},
+{s:"nn",n:"Sawtooth Oak",sc:"Quercus acutissima",q:"Quercus acutissima",d:"Fast growing oak with chestnut-like leaves. Heavy acorn producer for wildlife. 40-60 feet.",t:"fast"},
+{s:"nn",n:"Nuttall Oak",sc:"Quercus texana",q:"Quercus texana",d:"Fast-growing red oak tolerant of wet clay soil. Red fall color. 40-60 feet.",t:"fast fall"},
+{s:"nn",n:"Montezuma Cypress",sc:"Taxodium mucronatum",q:"Taxodium mucronatum",d:"Semi-evergreen Mexican bald cypress. Wider spreading than American. 40-60 feet.",t:"evergreen fast"},
+{s:"nn",n:"Chitalpa",sc:"Chitalpa tashkentensis",q:"Chitalpa tashkentensis",d:"Desert willow x catalpa hybrid. Orchid-like flowers all summer. Sterile, no mess. 20-30 feet.",t:"drought"},
+{s:"nn",n:"Japanese Pagoda Tree",sc:"Styphnolobium japonicum",q:"Styphnolobium japonicum",d:"Creamy white flower clusters in late summer. Graceful compound leaves. 40-60 feet.",t:"drought"},
+{s:"nn",n:"Chinese Fringe Tree",sc:"Chionanthus retusus",q:"Chionanthus retusus",d:"Clouds of white fringe-like flowers in spring. Glossy leaves. 15-25 feet.",t:""},
+{s:"nn",n:"Crape Myrtle (Tuscarora)",sc:"Lagerstroemia Tuscarora",q:"Lagerstroemia indica",d:"Coral-pink flowers for months. One of the best large crape myrtle cultivars. 20-30 feet.",t:"drought"},
+{s:"nn",n:"Japanese Snowbell",sc:"Styrax japonicus",q:"Styrax japonicus",d:"Dainty bell-shaped white flowers dangle in late spring. Elegant small tree. 20-30 feet.",t:""},
+{s:"nn",n:"Persian Ironwood",sc:"Parrotia persica",q:"Parrotia persica",d:"Spectacular fall color in red, orange, yellow, purple. Exfoliating bark. 25-40 feet.",t:"fall"},
+{s:"nn",n:"Trident Maple",sc:"Acer buergerianum",q:"Acer buergerianum",d:"Three-lobed leaves turn orange-red in fall. Drought tolerant maple. 25-35 feet.",t:"drought fall"},
+{s:"nn",n:"Chinese Elm (Drake)",sc:"Ulmus parvifolia Drake",q:"Ulmus parvifolia",d:"Weeping form of lacebark elm. Semi-evergreen. Beautiful bark pattern. 35-45 feet.",t:"evergreen drought"},
+{s:"nn",n:"Magnolia (Little Gem)",sc:"Magnolia grandiflora Little Gem",q:"Magnolia grandiflora",d:"Compact southern magnolia. Flowers at young age. Great for smaller yards. 20-30 feet.",t:"evergreen"},
+{s:"nn",n:"Yoshino Cherry",sc:"Prunus x yedoensis",q:"Prunus yedoensis",d:"The famous Washington DC cherry blossom tree. Pink-white spring flowers. 25-35 feet.",t:""},
+{s:"nn",n:"Kwanzan Cherry",sc:"Prunus serrulata Kwanzan",q:"Prunus serrulata",d:"Double pink pom-pom flowers in spring. Showier than Yoshino. 20-30 feet.",t:""},
+{s:"nn",n:"Weeping Willow",sc:"Salix babylonica",q:"Salix babylonica",d:"Iconic weeping form near water. Fast growing. Needs moisture. 30-50 feet.",t:"fast"},
+{s:"nn",n:"Catalpa",sc:"Catalpa speciosa",q:"Catalpa speciosa",d:"Large heart-shaped leaves. White orchid-like flowers. Long seed pods. 40-60 feet.",t:"native fast"},
+{s:"nn",n:"Empress Tree (Paulownia)",sc:"Paulownia tomentosa",q:"Paulownia tomentosa",d:"Huge leaves and lavender flower clusters in spring. Extremely fast growing. 30-50 feet.",t:"fast"},
+{s:"nn",n:"Mimosa (Silk Tree)",sc:"Albizia julibrissin",q:"Albizia julibrissin",d:"Ferny foliage with fluffy pink flowers in summer. Fast but short-lived. 20-35 feet.",t:"fast"},
+{s:"nn",n:"Chestnut Oak",sc:"Quercus montana",q:"Quercus montana",d:"Beautiful chestnut-like leaves with deep ridged bark. Yellow-brown fall color. 50-70 feet.",t:""},
+{s:"nn",n:"Japanese Persimmon",sc:"Diospyros kaki",q:"Diospyros kaki",d:"Large sweet orange fruit in fall. Beautiful glossy leaves turn orange. 20-30 feet.",t:"fall"},
+{s:"nn",n:"Vitex (Texas Lilac)",sc:"Vitex agnus-castus",q:"Vitex agnus-castus",d:"Lavender-blue flower spikes all summer. Fast multi-trunk small tree. Butterfly magnet. 15-20 feet.",t:"drought fast"},
+{s:"nn",n:"Southern Wax Myrtle",sc:"Morella cerifera",q:"Morella cerifera",d:"Fast evergreen screen. Aromatic leaves. Bayberries for candles and birds. 15-25 feet.",t:"native evergreen fast"},
+{s:"nn",n:"Japanese Maple (Bloodgood)",sc:"Acer palmatum Bloodgood",q:"Acer palmatum",d:"Deep burgundy-red leaves all season. Needs afternoon shade. Stunning specimen. 15-20 feet.",t:"fall"},
+{s:"nn",n:"Red Maple (October Glory)",sc:"Acer rubrum October Glory",q:"Acer rubrum",d:"Brilliant red fall color. Needs acidic soil amendment in DFW clay. 40-50 feet.",t:"fast fall"},
+{s:"nn",n:"Windmill Palm",sc:"Trachycarpus fortunei",q:"Trachycarpus fortunei",d:"Cold-hardiest palm for DFW. Fan-shaped fronds. Tropical accent. 10-25 feet.",t:"evergreen"},
+{s:"nn",n:"Pindo Palm",sc:"Butia capitata",q:"Butia capitata",d:"Feathery blue-green fronds. Edible orange fruit. Cold hardy palm. 10-20 feet.",t:"evergreen"},
+{s:"nn",n:"Sabal Palm (Texas)",sc:"Sabal mexicana",q:"Sabal mexicana",d:"Native Texas palm. Fan-shaped fronds. Survives zone 8a with protection. 15-30 feet.",t:"native evergreen"},
+{s:"nn",n:"Honey Locust",sc:"Gleditsia triacanthos",q:"Gleditsia triacanthos",d:"Dappled filtered shade from fine leaflets. Thornless cultivars available. Golden fall color. 40-70 feet.",t:"drought fast fall"},
+{s:"nn",n:"Kentucky Coffeetree",sc:"Gymnocladus dioicus",q:"Gymnocladus dioicus",d:"Bold tropical-looking compound leaves. Extremely drought and heat tolerant. 40-60 feet.",t:"drought"},
+{s:"nn",n:"Osage Orange",sc:"Maclura pomifera",q:"Maclura pomifera",d:"Incredibly tough native. Thorny. Hedge apple fruit. Great for wildlife. 35-50 feet.",t:"native drought"},
+{s:"nn",n:"Chinquapin",sc:"Castanea pumila",q:"Castanea pumila",d:"Small native chestnut relative. Sweet edible nuts. White catkins in spring. 15-30 feet.",t:"native"},
+{s:"nn",n:"Texas Ebony",sc:"Ebenopsis ebano",q:"Ebenopsis ebano",d:"Semi-tropical native with dark dense wood. Fragrant cream flowers. Needs protection. 15-30 feet.",t:"native evergreen drought"},
+{s:"nn",n:"Anacacho Orchid Tree",sc:"Bauhinia lunarioides",q:"Bauhinia lunarioides",d:"White orchid-like flowers in spring. Semi-evergreen native. 8-12 feet.",t:"native drought"},
+{s:"nn",n:"Mexican Sycamore",sc:"Platanus mexicana",q:"Platanus mexicana",d:"White bark like American sycamore but more drought tolerant. Semi-evergreen. 40-50 feet.",t:"drought fast"},
+{s:"nn",n:"Chinkapin Oak (Hybrid)",sc:"Quercus x comptonae",q:"Quercus muehlenbergii",d:"Hybrid chinkapin oaks bred for faster growth and better form. 40-50 feet.",t:"drought fast"},
+{s:"nn",n:"Bois dArc",sc:"Maclura pomifera",q:"Maclura pomifera",d:"The original Texas fence post tree. Dense wood resists rot for decades. Tough. 35-50 feet.",t:"native drought"},
+{s:"nn",n:"Mexican Redbud",sc:"Cercis canadensis var. mexicana",q:"Cercis canadensis",d:"Smaller wavy-edged glossy leaves. More drought tolerant than Eastern redbud. 12-18 feet.",t:"drought"}
+];
+var TM={native:["Native","tn"],evergreen:["Evergreen","te"],drought:["Drought Tolerant","td"],fast:["Fast Growing","tl"],fall:["Fall Color","ta"]};
+var SM={st:"Large Shade Trees",ot:"Ornamental Trees",ev:"Evergreen Trees",ft:"Fruit and Nut Trees",nn:"Non-Native Additions"};
+var PS=[["shade","Large Shade Trees",["st"]],["ornamental","Ornamental Trees",["ot"]],["evergreen","Evergreen Trees",["ev"]],["fruit","Fruit and Nut Trees",["ft"]],["nonnative","Non-Native Additions",["nn"]]];
+function tg(t){return t.split(" ").filter(function(k){return TM[k]}).map(function(k){return '<span class="tg '+TM[k][1]+'">'+TM[k][0]+'</span>'}).join("")}
+var h="";
+PS.forEach(function(sec){
+var id=sec[0],title=sec[1],cats=sec[2];
+var items=P.filter(function(p){return cats.indexOf(p.s)>=0});
+h+='<div class="S" id="'+id+'"><div class="Sh"><h2>'+title+'</h2><p>'+items.length+' trees</p><div class="Sd"></div></div>';
+h+='<div class="G">'+items.map(function(p){return '<div class="C" data-tags="'+p.t+'"><div class="ld" id="i'+P.indexOf(p)+'"></div><div class="cb"><div class="cn">'+p.n+'</div><div class="cs">'+p.sc+'</div><div class="cd">'+p.d+'</div><div class="ct2">'+tg(p.t)+'</div></div></div>'}).join("")+'</div>';
+h+="</div>";
+});
+document.getElementById("app").innerHTML=h;
+function loadImg(idx){
+var p=P[idx];
+var el=document.getElementById("i"+idx);
+if(!el) return;
+// First get the taxon ID, then search observations for landscape photos
+fetch("https://api.inaturalist.org/v1/taxa/autocomplete?q="+encodeURIComponent(p.q)+"&per_page=1")
+.then(function(r){return r.json()})
+.then(function(d){
+if(d.results && d.results.length>0){
+var taxonId=d.results[0].id;
+// Search observations for this taxon, get ones with photos, sorted by votes
+return fetch("https://api.inaturalist.org/v1/observations?taxon_id="+taxonId+"&photos=true&quality_grade=research&order_by=votes&per_page=12&photo_licensed=true")
+.then(function(r2){return r2.json()})
+.then(function(obs){
+var bestPhoto=null;
+// Look through observations for a landscape-oriented photo (wider than tall = whole tree)
+if(obs.results){
+for(var i=0;i<obs.results.length;i++){
+var photos=obs.results[i].photos;
+if(photos && photos.length>0){
+for(var j=0;j<photos.length;j++){
+var ph=photos[j];
+if(ph.original_dimensions){
+var w=ph.original_dimensions.width;
+var h=ph.original_dimensions.height;
+// Prefer landscape photos (wider than tall) for whole-tree views
+if(w>h){
+bestPhoto=ph.url.replace("/square.","/large.");
+break;
+}
+}
+}
+if(bestPhoto) break;
+}
+}
+// If no landscape photo found, use first photo from top-voted observation
+if(!bestPhoto && obs.results.length>0 && obs.results[0].photos && obs.results[0].photos.length>0){
+bestPhoto=obs.results[0].photos[0].url.replace("/square.","/large.");
+}
+}
+// If still nothing, fall back to taxon default photo
+if(!bestPhoto){
+var defPhoto=d.results[0].default_photo;
+if(defPhoto){
+bestPhoto=(defPhoto.medium_url||defPhoto.url).replace("/medium.","/large.");
+}
+}
+if(bestPhoto){
+var img=new Image();
+img.className="ci";
+img.alt=p.n;
+img.onload=function(){el.parentNode.replaceChild(img,el)};
+img.onerror=function(){
+// Try medium size on error
+var img2=new Image();
+img2.className="ci";
+img2.alt=p.n;
+img2.onload=function(){el.parentNode.replaceChild(img2,el)};
+img2.onerror=function(){el.className="ph";el.textContent=p.n};
+img2.src=bestPhoto.replace("/large.","/medium.");
+};
+img.src=bestPhoto;
+return;
+}
+});
+}
+el.className="ph";el.textContent=p.n;
+})
+.catch(function(){el.className="ph";el.textContent=p.n});
+}
+var loadIndex=0;
+function loadNext(){
+if(loadIndex>=P.length) return;
+loadImg(loadIndex);
+loadIndex++;
+setTimeout(loadNext,1000);
+}
+loadNext();
+document.querySelectorAll("nav a").forEach(function(l){
+l.addEventListener("click",function(e){
+e.preventDefault();
+var target=document.querySelector(l.getAttribute("href"));
+if(target) target.scrollIntoView({behavior:"smooth"});
+document.querySelectorAll("nav a").forEach(function(a){a.classList.remove("a")});
+l.classList.add("a");
+});
+});
+var ss=document.querySelectorAll(".S[id]");
+var nn2=document.querySelectorAll("nav a");
+window.addEventListener("scroll",function(){
+var c="";
+ss.forEach(function(s){if(window.scrollY>=s.offsetTop-100) c=s.id});
+nn2.forEach(function(n){
+if(n.getAttribute("href")==="#"+c) n.classList.add("a");
+else n.classList.remove("a");
+});
+});
+function F(){
+var q=document.getElementById("si").value.toLowerCase();
+var t=document.getElementById("tf").value;
+document.querySelectorAll(".C").forEach(function(c){
+var n=c.querySelector(".cn").textContent.toLowerCase();
+var s=c.querySelector(".cs").textContent.toLowerCase();
+var d=c.querySelector(".cd").textContent.toLowerCase();
+var tags=c.dataset.tags||"";
+var show=(!q||n.indexOf(q)>=0||s.indexOf(q)>=0||d.indexOf(q)>=0)&&(!t||tags.indexOf(t)>=0);
+c.style.display=show?"":"none";
+});
+}
+</script>
+</body>
+</html>
